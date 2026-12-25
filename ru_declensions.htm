@@ -459,6 +459,8 @@ Changelog:
             html = html.replace(/<\/a[^>]*>/g, "");
             // Strip marker symbols
             html = html.replace(/△/g, "");
+            // Strip reference markers
+            html = html.replace(/<sup\b[^>]*>[\s\S]*?<\/sup>/gi, "");
             // Remove the strong elements marking the root word
             html = html.replace(/<strong[^>]*>/g, "");
             html = html.replace(/<\/strong[^>]*>/g, "");

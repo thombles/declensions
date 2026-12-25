@@ -424,7 +424,9 @@ Changelog:
                 });
                 if (tableMatchesSearch) {
                     // Try to hide tables that are titled as being "pre-reform" or "pre-1918" Russian
-                    const wrapperText = el.parentElement.parentElement.outerHTML;
+                    // Only inspect the table's own wrapper so unrelated article text is ignored
+                    const wrapper = el.closest(".inflection-table-wrapper");
+                    const wrapperText = (wrapper || el).outerHTML;
                     if (wrapperText.toUpperCase().indexOf("PRE-") == -1) {
                         ctx.tables.push({ pageTitle: title, table: el.outerHTML });
                     }
